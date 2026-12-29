@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 04 - Formularios</title>
+</head>
+
+<body>
+
+    <h1>Pedido</h1>
+    <form id="formPedido">
+        <label>
+            Nome do Cliente:
+            <input id="nome" type="text" placeholder="Digite se nome!">
+        </label>
+
+
+        <br><br>
+
+
+        <label>
+            Valor do Pedido:
+            <input id="valor" type="number" step="0.01" placeholder="0.00">
+        </label>
+
+        <br><br>
+
+        <button type="submit">Salvar Pedido</button>
+
+    </form>
+
+    <p id="mensagem"></p>
+
+    <script>
+        // 1- pegar os elementos da pagina pelo id
+        const formPedido = document.querySelector("#formPedido");
+        const nomeInput = document.querySelector("#nome");
+        const valorInput = document.querySelector("#valor");
+        const mensagem = document.querySelector("#mensagem");
+
+        // 2- Escutar o envio do formulario
+
+        formPedido.addEventListener("submit", (event) => {
+            //Impede a pagina de recarregar
+            event.preventDefault();
+
+            // 3- ler o que foi digitado
+            const nome = nomeInput.value.trim();
+            const valor = Number(valorInput.value);
+
+            // 4- Validar o nome
+            if (nome === "") {
+                mensagem.textContent = "ERRO: digite o nome do cliente.";
+                return;
+            }
+             if (valor <= 0) {
+                mensagem.textContent = "ERRO: digite um valor maior que 0,00.";
+                return;
+
+
+            }
+            // 5- mostra o pedido salvo
+            mensagem.textContent = `Pedido salvo: ${nome} - R$ ${valor.toFixed(2)}`; 
+            
+
+
+
+        });
+
+    </script>
+
+</body>
+
+</html>

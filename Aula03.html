@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 03 - DOM e eventos</title>
+</head>
+
+<body>
+    <h1>Pedido do Rodrigo</h1>
+    <p id="status">Status: pendente</p>
+    <button id="btnPagar">Marcar Como Pago</button>
+    <p id="contador">Cliques: 0</p>
+    <button id="btnPendente">Voltar Para Pendente</button>
+
+</body>
+    <script>
+        // 1 pegar os elementos da pagina pelo id
+        const statusEl = document.querySelector("#status");
+        const btnPagar = document.querySelector("#btnPagar");
+        const contadorEl = document.querySelector("#contador");
+        const btnPendente = document.querySelector("#btnPendente")
+
+        // 2 variavel para guardar os clicks ja realizados
+
+        let cliques = 0;
+
+        // 3 pegar o clique do botao
+
+        btnPagar.addEventListener("click", () => {
+            statusEl.textContent = "Status: Pago";
+            cliques = cliques +1;
+            contadorEl.textContent = "Cliques: " + cliques;
+        })
+        btnPendente.addEventListener("click", () =>{
+            statusEl.textContent = "Status: pendente";
+            
+        })
+    </script>
+
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 06 - Catalogo</title>
+</head>
+
+<body>
+    <h1>Catalogo de Produtos</h1>
+    <input id="busca" type="text" placeholder="Buscar Produto">
+    <ul id="listaProdutos"></ul>
+
+    <script>
+        const produtos = [
+            { nome: "Tecldo", preço: 150 },
+            { nome: "Violão", preço: 350 },
+            { nome: "Bateria", preço: 400 },
+            { nome: "Cavaquinho", preço: 280 },
+            { nome: "Conta-Baixo", preço: 600 }
+        ];
+        const listaProdutos = document.querySelector("#listaProdutos");
+
+        function mostrarProdutos(lista) {
+            if(lista.length === 0){
+                listaProdutos.innerHTML =`<li>Produto Não Localizado ou Nao Cadastrado</li`;
+                return;
+                }
+            listaProdutos.innerHTML = lista.map(produtos => `<li> ${produtos.nome} - R$ ${produtos.preço.toFixed(2)}</li`).join("");
+            }
+
+        mostrarProdutos(produtos);
+
+        const busca = document.querySelector("#busca");
+        busca.addEventListener("input", () =>{
+            const texto = busca.value.toLowerCase();
+
+            const filtrados = produtos.filter(produto => produto.nome.toLowerCase().includes(texto));
+
+            mostrarProdutos(filtrados);
+        });
+    </script>
+
+</body>
+
+
+</html>
